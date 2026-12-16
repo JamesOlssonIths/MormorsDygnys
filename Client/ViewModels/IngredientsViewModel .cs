@@ -1,7 +1,7 @@
 namespace Client.ViewModels;
 
 
-public class IngredientsViewModel
+public class IngredientsViewModel : ViewModelBase
 {
 
 }

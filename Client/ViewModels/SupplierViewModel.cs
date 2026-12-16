@@ -1,6 +1,6 @@
 namespace Client.ViewModels;
 
-public class SupplierViewModel
+public class SupplierViewModel : ViewModelBase
 {
 
 }

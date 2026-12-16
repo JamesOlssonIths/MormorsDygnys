@@ -9,14 +9,27 @@
         Icon="/Assets/avalonia-logo.ico"
         Title="Client">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+    <Grid ColumnDefinitions="160,*">
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+        <!-- Menu -->
+        <Border Grid.Column="0"
+                BorderBrush="Gray"
+                BorderThickness="0,0,1,0"
+                Padding="8">
+            <StackPanel Spacing="4">
+                <Button Content="Supplier"
+                        Command="{Binding GoToSupplierCommand}"
+                        HorizontalAlignment="Stretch" />
+                <Button Content="Ingredients"
+                        Command="{Binding GoToIngredientsCommand}"
+                        HorizontalAlignment="Stretch" />
+            </StackPanel>
+        </Border>
+
+        <!-- Selected page -->
+        <ContentControl Grid.Column="1"
+                        Margin="12"
+                        Content="{Binding CurrentView}" />
+    </Grid>
 
 </Window>
