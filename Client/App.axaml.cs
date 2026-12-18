@@ -25,6 +25,7 @@ public partial class App : Application
         var services = collection.BuildServiceProvider();
         var vm = services.GetRequiredService<MainViewModel>();
 
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = new MainWindow
