@@ -9,13 +9,13 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Infrastructure.Data.Migrations;
 
-[DbContext(typeof(MormorsDagnysDb))]
+[DbContext(typeof(MormorsDagnysDbContext))]
 partial class MormorsDagnysDbModelSnapshot : ModelSnapshot
 {
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218134914_initcreate";
+    public override string LastMigrationId => "20261218150503_testdata";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -54,6 +54,53 @@ partial class MormorsDagnysDbModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Supplier");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        AddressId = 1,
+                        ContactInformation = "Anna Svensson",
+                        Email = "anna@bakerysupplies.se",
+                        Name = "Bakery Supplies AB",
+                        Phone = "070-111 11 11"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        AddressId = 2,
+                        ContactInformation = "Erik Lindberg",
+                        Email = "erik@nordicflour.se",
+                        Name = "Nordic Flour Co",
+                        Phone = "070-222 22 22"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        AddressId = 3,
+                        ContactInformation = "Maria Olsson",
+                        Email = "maria@sweetsugar.se",
+                        Name = "Sweet Sugar HB",
+                        Phone = "070-333 33 33"
+                    },
+                    new
+                    {
+                        Id = 4,
+                        AddressId = 4,
+                        ContactInformation = "Johan Berg",
+                        Email = "johan@dairyfresh.se",
+                        Name = "Dairy Fresh AB",
+                        Phone = "070-444 44 44"
+                    },
+                    new
+                    {
+                        Id = 5,
+                        AddressId = 5,
+                        ContactInformation = "Lena Nilsson",
+                        Email = "lena@berryfarm.se",
+                        Name = "Berry Farm Sverige",
+                        Phone = "070-555 55 55"
+                    });
             });
 #pragma warning restore 612, 618
     }

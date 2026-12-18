@@ -1,1 +1,1 @@
-CREATE DATABASE "MormorsDagnysDb";
+SELECT "Supplier" FROM "Supplier" 

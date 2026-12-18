@@ -10,7 +10,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Infrastructure.Data.Migrations;
 
-[DbContext(typeof(MormorsDagnysDb))]
+[DbContext(typeof(MormorsDagnysDbContext))]
 [Migration("20261218134914_initcreate")]
 partial class _20261218134914_initcreate
 {

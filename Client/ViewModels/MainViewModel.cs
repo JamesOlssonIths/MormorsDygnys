@@ -16,7 +16,7 @@ public partial class MainViewModel : ViewModelBase
     public MainViewModel(PageVeiwFactory pageVeiwFactory)
     {
         _pageViewFactory = pageVeiwFactory;
-        GoToSupplier();
+      //  GoToSupplier();
 
     }
 

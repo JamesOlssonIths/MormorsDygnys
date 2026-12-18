@@ -2,7 +2,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:ent="using:Core.Entities"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:SupplierViewModel"
              x:Class="Client.Views.SupplierView">
-  Supplier
+
+  <DockPanel Margin="16">
+    <TextBlock DockPanel.Dock="Top" Text="Suppliers" FontSize="24" FontWeight="Bold" Margin="0,0,0,12"/>
+
+    <Button DockPanel.Dock="Top" Content="Load suppliers"
+            Command="{Binding LoadSuppliersCommand}" Margin="0,0,0,12"/>
+
+    <ListBox ItemsSource="{Binding Suppliers}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="ent:Supplier">
+          <StackPanel Spacing="2" Margin="4">
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding ContactInformation}"/>
+            <TextBlock Text="{Binding Phone}"/>
+            <TextBlock Text="{Binding Email}"/>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
 </UserControl>
