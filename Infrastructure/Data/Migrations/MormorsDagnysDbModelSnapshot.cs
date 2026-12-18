@@ -15,7 +15,7 @@ partial class MormorsDagnysDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218150503_testdata";
+    public override string LastMigrationId => "20261218163052_AddIngredientSupplierRelationship";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -25,6 +25,35 @@ partial class MormorsDagnysDbModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+        modelBuilder.Entity("Core.Entities.Ingredients", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("ItemNumber")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<decimal>("PricePerKg")
+                    .HasColumnType("numeric");
+
+                b.Property<int>("SupplierId")
+                    .HasColumnType("integer");
+
+                b.HasKey("Id");
+
+                b.HasIndex("SupplierId");
+
+                b.ToTable("Ingredients");
+            });
 
         modelBuilder.Entity("Core.Entities.Supplier", b =>
             {
@@ -101,6 +130,22 @@ partial class MormorsDagnysDbModelSnapshot : ModelSnapshot
                         Name = "Berry Farm Sverige",
                         Phone = "070-555 55 55"
                     });
+            });
+
+        modelBuilder.Entity("Core.Entities.Ingredients", b =>
+            {
+                b.HasOne("Core.Entities.Supplier", "Supplier")
+                    .WithMany("Ingredients")
+                    .HasForeignKey("SupplierId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Supplier");
+            });
+
+        modelBuilder.Entity("Core.Entities.Supplier", b =>
+            {
+                b.Navigation("Ingredients");
             });
 #pragma warning restore 612, 618
     }

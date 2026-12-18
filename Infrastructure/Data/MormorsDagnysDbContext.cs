@@ -7,11 +7,13 @@ namespace Infrastructure.Data;
 
 public class MormorsDagnysDbContext : DbContext
 {
+    public MormorsDagnysDbContext(DbContextOptions<MormorsDagnysDbContext> options): base(options) { }
     public DbSet<Supplier> Supplier { get; set; }
+
+    public DbSet<Ingredients> Ingredients { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=mormorsdagnys;Username=postgres;Password=postgres");
         optionsBuilder.LogTo(System.Console.WriteLine, LogLevel.Information);
     }
 
@@ -24,6 +26,11 @@ public class MormorsDagnysDbContext : DbContext
         new Supplier { Id = 4, Name = "Dairy Fresh AB",      ContactInformation = "Johan Berg",     Phone = "070-444 44 44", Email = "johan@dairyfresh.se",    AddressId = 4 },
         new Supplier { Id = 5, Name = "Berry Farm Sverige",  ContactInformation = "Lena Nilsson",   Phone = "070-555 55 55", Email = "lena@berryfarm.se",      AddressId = 5 }
         );
+
+        modelBuilder.Entity<Ingredients>()
+        .HasOne(c => c.Supplier)
+        .WithMany(s => s.Ingredients)
+        .HasForeignKey(i => i.SupplierId);
     }
 
 
