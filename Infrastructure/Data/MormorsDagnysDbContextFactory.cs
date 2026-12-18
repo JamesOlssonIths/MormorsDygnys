@@ -11,7 +11,7 @@ public class MormorsDagnysDbContextFactory : IDesignTimeDbContextFactory<Mormors
     {
         var options = new DbContextOptionsBuilder<MormorsDagnysDbContext>();
 
-        options.UseNpgsql("Host=localhost;Port=5432;Database=mormorsdagnys;Username=postgres;Password=postgres");
+        options.UseNpgsql("Npsql");
 
         return new MormorsDagnysDbContext(options.Options);
     }
